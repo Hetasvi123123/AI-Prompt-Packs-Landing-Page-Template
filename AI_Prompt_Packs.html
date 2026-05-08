@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Prompt Packs</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #EEEEEE;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-gradient {
+            background:
+                radial-gradient(circle at top left, rgba(70, 138, 154, 0.2), transparent 35%),
+                radial-gradient(circle at bottom right, rgba(84, 18, 18, 0.2), transparent 35%);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+        }
+
+        .glow:hover {
+            box-shadow: 0 0 30px rgba(70, 138, 154, 0.4);
+        }
+
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 1s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .shine {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shine::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.2),
+                    transparent);
+            transition: 0.7s;
+        }
+
+        .shine:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+
+<body class="text-[#0F0E0E]">
+
+    <!-- NAVBAR -->
+
+    <nav class="fixed top-0 left-0 w-full z-50 px-4 md:px-6 py-4">
+
+        <!-- NAV CONTAINER -->
+
+        <div
+            class="max-w-7xl mx-auto bg-white/80 backdrop-blur-2xl border border-white shadow-[0_10px_40px_rgba(0,0,0,0.08)] rounded-2xl xl:rounded-full px-5 md:px-8 py-4">
+
+            <div class="flex items-center justify-between">
+
+                <!-- LOGO -->
+
+                <a href="#" class="flex items-center gap-3 shrink-0">
+
+                    <!-- ICON -->
+
+                    <div class="w-11 h-11 rounded-2xl bg-[#0F0E0E] flex items-center justify-center shadow-lg">
+
+                        <span class="text-white font-black text-lg">
+                            AI
+                        </span>
+
+                    </div>
+
+                    <!-- TEXT -->
+
+                    <div class="leading-none">
+
+                        <h1 class="text-xl md:text-2xl font-black text-[#0F0E0E]">
+
+                            PromptLab
+
+                        </h1>
+
+                        <p class="text-[10px] md:text-xs text-black/40 font-medium tracking-wider uppercase mt-1">
+
+                            AI Prompt Packs
+
+                        </p>
+
+                    </div>
+
+                </a>
+
+                <!-- DESKTOP MENU -->
+
+                <div class="hidden xl:flex items-center gap-2 bg-[#EEEEEE] rounded-full px-3 py-2">
+
+                    <a href="#features"
+                        class="px-5 py-2 rounded-full hover:bg-white hover:shadow-md transition duration-300 font-medium text-sm">
+
+                        Features
+
+                    </a>
+
+                    <a href="#packs"
+                        class="px-5 py-2 rounded-full hover:bg-white hover:shadow-md transition duration-300 font-medium text-sm">
+
+                        Packs
+
+                    </a>
+
+                    <a href="#reviews"
+                        class="px-5 py-2 rounded-full hover:bg-white hover:shadow-md transition duration-300 font-medium text-sm">
+
+                        Reviews
+
+                    </a>
+
+                    <a href="#faq"
+                        class="px-5 py-2 rounded-full hover:bg-white hover:shadow-md transition duration-300 font-medium text-sm">
+
+                        FAQ
+
+                    </a>
+
+                </div>
+
+                <!-- RIGHT SIDE -->
+
+                <div class="flex items-center gap-3">
+
+                    <!-- BUY BUTTON -->
+                    <a href="#packs">
+                        <button
+                            class="hidden sm:flex bg-[#541212] hover:bg-[#0F0E0E] text-white px-6 lg:px-7 py-3 rounded-full font-semibold shadow-xl hover:scale-105 transition duration-500 text-sm lg:text-base">
+
+                            Buy Now
+
+                        </button>
+                    </a>
+
+                    <!-- MENU BUTTON -->
+
+                    <button id="menuBtn"
+                        class="xl:hidden w-12 h-12 rounded-2xl bg-[#0F0E0E] text-white flex items-center justify-center shadow-lg shrink-0">
+
+                        <!-- ICON -->
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- MOBILE / TABLET MENU -->
+
+            <div id="mobileMenu" class="hidden xl:hidden pt-5">
+
+                <div class="bg-[#EEEEEE] rounded-3xl p-4 flex flex-col gap-3">
+
+                    <a href="#features"
+                        class="bg-white rounded-2xl px-5 py-4 font-semibold shadow-sm hover:bg-[#468A9A] hover:text-white transition">
+
+                        Features
+
+                    </a>
+
+                    <a href="#packs"
+                        class="bg-white rounded-2xl px-5 py-4 font-semibold shadow-sm hover:bg-[#468A9A] hover:text-white transition">
+
+                        Packs
+
+                    </a>
+
+                    <a href="#reviews"
+                        class="bg-white rounded-2xl px-5 py-4 font-semibold shadow-sm hover:bg-[#468A9A] hover:text-white transition">
+
+                        Reviews
+
+                    </a>
+
+                    <a href="#faq"
+                        class="bg-white rounded-2xl px-5 py-4 font-semibold shadow-sm hover:bg-[#468A9A] hover:text-white transition">
+
+                        FAQ
+
+                    </a>
+
+                    <!-- MOBILE BUTTON -->
+                    <a href="#packs">
+
+                        <button
+                            class="bg-[#541212] hover:bg-[#0F0E0E] text-white rounded-2xl px-5 py-4 font-semibold shadow-lg transition">
+
+                            Buy Now
+
+                        </button>
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- HERO SECTION -->
+
+    <section class="min-h-screen flex items-center justify-center px-6 relative overflow-hidden hero-gradient pt-32">
+
+        <div class="absolute top-20 left-20 w-72 h-72 bg-[#468A9A]/20 rounded-full blur-3xl floating"></div>
+
+        <div class="absolute bottom-20 right-20 w-72 h-72 bg-[#541212]/20 rounded-full blur-3xl floating"></div>
+
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+
+            <!-- LEFT -->
+
+            <div class="fade-up">
+
+                <div class="inline-block bg-[#468A9A]/10 text-[#468A9A] px-5 py-2 rounded-full font-medium mb-6">
+                    ✨ Best-Selling AI Resources
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6">
+
+                    Create Better
+                    <span class="text-[#541212]">AI Content</span>
+                    In Minutes 🚀
+
+                </h1>
+
+                <p class="text-lg text-black/70 leading-relaxed mb-10 max-w-xl">
+
+                    Unlock premium ChatGPT & Midjourney prompt packs for marketing,
+                    content creation, branding, social media, ads, and image generation.
+
+                </p>
+
+                <div class="flex flex-wrap gap-5 mb-10">
+
+                    <button
+                        class="bg-[#541212] hover:bg-[#0F0E0E] transition text-white px-8 py-4 rounded-full font-semibold shadow-2xl shine">
+                        Get Instant Access
+                    </button>
+
+                    <button
+                        class="border-2 border-[#0F0E0E] hover:bg-[#0F0E0E] hover:text-white transition px-8 py-4 rounded-full font-semibold">
+                        Explore Packs
+                    </button>
+
+                </div>
+
+                <div class="flex items-center gap-4">
+
+                    <div class="flex -space-x-3">
+                        <img src="https://i.pravatar.cc/100?img=1" class="w-12 h-12 rounded-full border-4 border-white">
+                        <img src="https://i.pravatar.cc/100?img=2" class="w-12 h-12 rounded-full border-4 border-white">
+                        <img src="https://i.pravatar.cc/100?img=3" class="w-12 h-12 rounded-full border-4 border-white">
+                    </div>
+
+                    <p class="font-medium">
+                        ⭐ Trusted by 10,000+ creators worldwide
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- RIGHT -->
+
+            <div class="relative">
+
+                <div class="bg-[#0F0E0E] rounded-[40px] p-8 shadow-2xl floating">
+
+                    <div class="space-y-6">
+
+                        <div class="bg-[#541212] rounded-3xl p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-3">
+                                ChatGPT Marketing Pack
+                            </h3>
+                            <p class="text-white/70">
+                                500+ prompts for ads, hooks, captions & sales copy.
+                            </p>
+                        </div>
+
+                        <div class="bg-[#468A9A] rounded-3xl p-6 text-white">
+                            <h3 class="text-2xl font-bold mb-3">
+                                Midjourney Prompt Bundle
+                            </h3>
+                            <p class="text-white/80">
+                                Create cinematic AI visuals instantly.
+                            </p>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-6">
+                            <h3 class="text-2xl font-bold mb-3">
+                                Instant Download
+                            </h3>
+                            <p class="text-black/60">
+                                One-time purchase • Beginner friendly • Lifetime access
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES SECTION -->
+
+    <section id="features" class="relative py-32 px-6 overflow-hidden bg-[#EEEEEE]">
+
+        <!-- BACKGROUND BLUR -->
+
+        <div class="absolute top-0 left-0 w-[450px] h-[450px] bg-[#468A9A]/10 rounded-full blur-3xl"></div>
+
+        <div class="absolute bottom-0 right-0 w-[450px] h-[450px] bg-[#541212]/10 rounded-full blur-3xl"></div>
+
+        <!-- BIG BG TEXT -->
+
+        <h1
+            class="absolute top-10 left-1/2 -translate-x-1/2 text-[70px] md:text-[150px] font-black text-[#0F0E0E]/5 whitespace-nowrap pointer-events-none">
+
+            FEATURES
+
+        </h1>
+
+        <!-- CONTAINER -->
+
+        <div class="max-w-7xl mx-auto relative z-10">
+
+            <!-- HEADING -->
+
+            <div class="text-center mb-24">
+
+                <!-- SMALL TAG -->
+
+                <div
+                    class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white shadow-lg border border-black/5 mb-8">
+
+                    <div class="w-3 h-3 rounded-full bg-[#468A9A] animate-pulse"></div>
+
+                    <p class="text-sm font-semibold text-[#468A9A]">
+                        PREMIUM AI FEATURES
+                    </p>
+
+                </div>
+
+                <!-- TITLE -->
+
+                <h2 class="text-5xl md:text-7xl font-black leading-[1.1] text-[#0F0E0E] mb-8">
+
+                    Why Creators
+                    <span class="text-[#541212]">
+                        Love Our Packs
+                    </span>
+
+                </h2>
+
+                <!-- DESC -->
+
+                <p class="text-black/60 max-w-3xl mx-auto text-lg leading-relaxed">
+
+                    Powerful AI prompt systems designed for creators,
+                    freelancers, marketers & businesses to generate
+                    content faster and smarter.
+
+                </p>
+
+            </div>
+
+            <!-- FEATURE GRID -->
+
+            <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-8">
+
+                <!-- CARD -->
+
+                <div
+                    class="group relative bg-white rounded-[40px] p-8 overflow-hidden shadow-xl hover:-translate-y-3 transition duration-500 border border-transparent hover:border-[#541212]/20">
+
+                    <!-- GLOW -->
+
+                    <div
+                        class="absolute top-0 right-0 w-40 h-40 bg-[#541212]/10 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition duration-500">
+                    </div>
+
+                    <!-- ICON -->
+
+                    <div
+                        class="w-20 h-20 rounded-[28px] bg-[#541212] flex items-center justify-center text-4xl text-white shadow-lg mb-8 relative z-10 group-hover:scale-110 transition duration-500">
+
+                        💬
+
+                    </div>
+
+                    <!-- NUMBER -->
+
+                    <h1 class="absolute top-5 right-6 text-6xl font-black text-[#0F0E0E]/5">
+
+                        01
+
+                    </h1>
+
+                    <!-- CONTENT -->
+
+                    <div class="relative z-10">
+
+                        <h3 class="text-3xl font-black mb-5 text-[#0F0E0E]">
+
+                            ChatGPT
+                            Prompts
+
+                        </h3>
+
+                        <p class="text-black/60 leading-relaxed mb-8">
+
+                            Generate captions, ads, email copy,
+                            sales pages & viral hooks instantly.
+
+                        </p>
+
+                        <!-- BUTTON -->
+
+                        <button
+                            class="flex items-center gap-3 text-[#541212] font-semibold group-hover:gap-5 transition-all duration-300">
+
+                            Learn More
+
+                            <span class="w-10 h-10 rounded-full bg-[#541212]/10 flex items-center justify-center">
+                                →
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+
+                <div
+                    class="group relative bg-[#468A9A] rounded-[40px] p-8 overflow-hidden shadow-2xl text-white hover:-translate-y-3 transition duration-500">
+
+                    <!-- SHAPE -->
+
+                    <div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full"></div>
+
+                    <!-- ICON -->
+
+                    <div
+                        class="w-20 h-20 rounded-[28px] bg-white/20 backdrop-blur-xl flex items-center justify-center text-4xl shadow-lg mb-8 relative z-10 group-hover:scale-110 transition duration-500">
+
+                        🎨
+
+                    </div>
+
+                    <!-- NUMBER -->
+
+                    <h1 class="absolute top-5 right-6 text-6xl font-black text-white/10">
+
+                        02
+
+                    </h1>
+
+                    <!-- CONTENT -->
+
+                    <div class="relative z-10">
+
+                        <h3 class="text-3xl font-black mb-5">
+
+                            Midjourney
+                            Packs
+
+                        </h3>
+
+                        <p class="text-white/80 leading-relaxed mb-8">
+
+                            Create stunning AI artwork,
+                            branding visuals & product mockups.
+
+                        </p>
+
+                        <button
+                            class="flex items-center gap-3 font-semibold group-hover:gap-5 transition-all duration-300">
+
+                            Learn More
+
+                            <span class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                                →
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+
+                <div
+                    class="group relative bg-[#0F0E0E] rounded-[40px] p-8 overflow-hidden shadow-2xl text-white hover:-translate-y-3 transition duration-500">
+
+                    <!-- SHAPE -->
+
+                    <div class="absolute bottom-0 left-0 w-40 h-40 bg-[#468A9A]/20 rounded-full blur-3xl"></div>
+
+                    <!-- ICON -->
+
+                    <div
+                        class="w-20 h-20 rounded-[28px] bg-white/10 backdrop-blur-xl flex items-center justify-center text-4xl shadow-lg mb-8 relative z-10 group-hover:scale-110 transition duration-500">
+
+                        ⚡
+
+                    </div>
+
+                    <!-- NUMBER -->
+
+                    <h1 class="absolute top-5 right-6 text-6xl font-black text-white/10">
+
+                        03
+
+                    </h1>
+
+                    <!-- CONTENT -->
+
+                    <div class="relative z-10">
+
+                        <h3 class="text-3xl font-black mb-5">
+
+                            Instant
+                            Results
+
+                        </h3>
+
+                        <p class="text-white/70 leading-relaxed mb-8">
+
+                            Copy → Paste → Generate.
+                            No complicated setup required.
+
+                        </p>
+
+                        <button
+                            class="flex items-center gap-3 text-[#468A9A] font-semibold group-hover:gap-5 transition-all duration-300">
+
+                            Learn More
+
+                            <span class="w-10 h-10 rounded-full bg-[#468A9A]/20 flex items-center justify-center">
+                                →
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD -->
+
+                <div
+                    class="group relative bg-white rounded-[40px] p-8 overflow-hidden shadow-xl hover:-translate-y-3 transition duration-500 border border-transparent hover:border-[#468A9A]/20">
+
+                    <!-- GLOW -->
+
+                    <div
+                        class="absolute bottom-0 left-0 w-40 h-40 bg-[#468A9A]/10 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition duration-500">
+                    </div>
+
+                    <!-- ICON -->
+
+                    <div
+                        class="w-20 h-20 rounded-[28px] bg-[#468A9A] flex items-center justify-center text-4xl text-white shadow-lg mb-8 relative z-10 group-hover:scale-110 transition duration-500">
+
+                        🚀
+
+                    </div>
+
+                    <!-- NUMBER -->
+
+                    <h1 class="absolute top-5 right-6 text-6xl font-black text-[#0F0E0E]/5">
+
+                        04
+
+                    </h1>
+
+                    <!-- CONTENT -->
+
+                    <div class="relative z-10">
+
+                        <h3 class="text-3xl font-black mb-5 text-[#0F0E0E]">
+
+                            Creator
+                            Focused
+
+                        </h3>
+
+                        <p class="text-black/60 leading-relaxed mb-8">
+
+                            Built for freelancers, creators,
+                            agencies & modern businesses.
+
+                        </p>
+
+                        <button
+                            class="flex items-center gap-3 text-[#468A9A] font-semibold group-hover:gap-5 transition-all duration-300">
+
+                            Learn More
+
+                            <span class="w-10 h-10 rounded-full bg-[#468A9A]/10 flex items-center justify-center">
+                                →
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- HOW IT WORKS -->
+
+    <section class="py-28 px-6 bg-[#EEEEEE] relative overflow-hidden">
+
+        <!-- BACKGROUND BLUR -->
+
+        <div class="absolute top-0 left-0 w-96 h-96 bg-[#468A9A]/10 rounded-full blur-3xl"></div>
+
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-[#541212]/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+
+            <!-- HEADING -->
+
+            <div class="text-center mb-20">
+
+                <div
+                    class="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white shadow-lg border border-black/5 mb-6">
+
+                    <div class="w-3 h-3 rounded-full bg-[#468A9A] animate-pulse"></div>
+
+                    <p class="text-sm font-semibold text-[#468A9A]">
+                        HOW IT WORKS
+                    </p>
+
+                </div>
+
+                <h2 class="text-5xl md:text-6xl font-black leading-tight mb-6">
+
+                    Start Creating With
+                    <span class="text-[#541212]">
+                        AI Prompts
+                    </span>
+
+                </h2>
+
+                <p class="text-black/60 text-lg max-w-2xl mx-auto leading-relaxed">
+
+                    Simple steps to generate better content,
+                    marketing copy & AI visuals instantly.
+
+                </p>
+
+            </div>
+
+            <!-- STEPS -->
+
+            <div class="grid lg:grid-cols-3 gap-8 relative">
+
+                <!-- LINE -->
+
+                <div
+                    class="hidden lg:block absolute top-1/2 left-0 w-full h-[2px] bg-gradient-to-r from-[#468A9A] to-[#541212] opacity-20">
+                </div>
+
+                <!-- STEP 1 -->
+
+                <div
+                    class="relative bg-white rounded-[35px] p-7 shadow-xl border border-black/5 hover:-translate-y-3 hover:shadow-2xl transition duration-500">
+
+                    <!-- NUMBER -->
+
+                    <div
+                        class="absolute -top-5 left-7 w-14 h-14 rounded-2xl bg-[#468A9A] text-white flex items-center justify-center text-xl font-black shadow-xl">
+
+                        01
+
+                    </div>
+
+                    <!-- ICON -->
+
+                    <div
+                        class="w-20 h-20 rounded-[25px] bg-[#468A9A]/10 flex items-center justify-center text-4xl mt-8 mb-6">
+
+                        📦
+
+                    </div>
+
+                    <h3 class="text-2xl font-black mb-4">
+                        Choose Pack
+                    </h3>
+
+                    <p class="text-black/60 leading-relaxed mb-6">
+
+                        Select AI prompt bundles for ChatGPT,
+                        Midjourney, ads, branding & content.
+
+                    </p>
+
+                    <!-- TAG -->
+
+                    <div
+                        class="inline-flex items-center gap-2 bg-[#468A9A]/10 px-4 py-2 rounded-full text-[#468A9A] text-sm font-semibold">
+
+                        🚀 Easy To Use
+
+                    </div>
+
+                </div>
+
+                <!-- STEP 2 -->
+
+                <div
+                    class="relative bg-[#0F0E0E] text-white rounded-[35px] p-7 shadow-2xl hover:-translate-y-3 transition duration-500 ">
+
+                    <!-- GLOW -->
+
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-[#541212]/30 rounded-full blur-3xl"></div>
+
+                    <!-- NUMBER -->
+
+                    <div
+                        class="absolute -top-5 left-7 w-14 h-14 rounded-2xl bg-[#541212] text-white flex items-center justify-center text-xl font-black shadow-xl">
+
+                        02
+
+                    </div>
+
+                    <!-- ICON -->
+
+                    <div
+                        class="w-20 h-20 rounded-[25px] bg-white/10 flex items-center justify-center text-4xl mt-8 mb-6 relative z-10">
+
+                        ⚡
+
+                    </div>
+
+                    <h3 class="text-2xl font-black mb-4 relative z-10">
+                        Instant Download
+                    </h3>
+
+                    <p class="text-white/70 leading-relaxed mb-6 relative z-10">
+
+                        Access your prompt packs instantly
+                        after purchase with one click.
+
+                    </p>
+
+                    <!-- TAG -->
+
+                    <div
+                        class="inline-flex items-center gap-2 bg-white/10 px-4 py-2 rounded-full text-sm font-semibold relative z-10">
+
+                        ⬇️ Lifetime Access
+
+                    </div>
+
+                </div>
+
+                <!-- STEP 3 -->
+
+                <div
+                    class="relative bg-white rounded-[35px] p-7 shadow-xl border border-black/5 hover:-translate-y-3 hover:shadow-2xl transition duration-500">
+
+                    <!-- NUMBER -->
+
+                    <div
+                        class="absolute -top-5 left-7 w-14 h-14 rounded-2xl bg-[#541212] text-white flex items-center justify-center text-xl font-black shadow-xl">
+
+                        03
+
+                    </div>
+
+                    <!-- ICON -->
+
+                    <div
+                        class="w-20 h-20 rounded-[25px] bg-[#541212]/10 flex items-center justify-center text-4xl mt-8 mb-6">
+
+                        ✨
+
+                    </div>
+
+                    <h3 class="text-2xl font-black mb-4">
+                        Copy & Create
+                    </h3>
+
+                    <p class="text-black/60 leading-relaxed mb-6">
+
+                        Paste prompts into AI tools and
+                        generate content, visuals & ads instantly.
+
+                    </p>
+
+                    <!-- TAG -->
+
+                    <div
+                        class="inline-flex items-center gap-2 bg-[#541212]/10 px-4 py-2 rounded-full text-[#541212] text-sm font-semibold">
+
+                        🎨 All AI Tools Supported
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CTA BOX -->
+
+            <div
+                class="mt-20 bg-white rounded-[40px] shadow-2xl border border-black/5 p-8 lg:p-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+
+                <!-- LEFT -->
+
+                <div>
+
+                    <h2 class="text-3xl md:text-4xl font-black leading-tight mb-4">
+
+                        Ready To Build Faster With AI?
+
+                    </h2>
+
+                    <p class="text-black/60 text-lg max-w-2xl">
+
+                        Generate better content, marketing copy &
+                        visuals in minutes using premium AI prompts.
+
+                    </p>
+
+                </div>
+
+                <!-- BUTTON -->
+
+                <button
+                    class="bg-[#541212] hover:bg-[#0F0E0E] transition duration-500 text-white px-10 py-5 rounded-full text-lg font-bold shadow-xl whitespace-nowrap hover:scale-105">
+
+                    Get Started 🚀
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROMPT PACK SECTION -->
+
+    <section id="packs" class="py-32 px-6 bg-[#0F0E0E] text-white relative overflow-hidden">
+
+        <!-- BACKGROUND -->
+
+        <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-[#468A9A]/10 rounded-full blur-3xl"></div>
+
+        <div class="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#541212]/10 rounded-full blur-3xl"></div>
+
+        <!-- BIG TEXT -->
+
+        <h1
+            class="absolute top-10 left-1/2 -translate-x-1/2 text-[70px] md:text-[160px] font-black text-white/5 uppercase whitespace-nowrap pointer-events-none">
+            PROMPT PACKS
+        </h1>
+
+        <!-- CONTAINER -->
+
+        <div class="max-w-7xl mx-auto relative z-10">
+
+            <!-- HEADING -->
+
+            <div class="text-center mb-24">
+
+                <div
+                    class="inline-flex items-center gap-3 bg-white/5 border border-white/10 px-6 py-3 rounded-full mb-8">
+
+                    <div class="w-3 h-3 rounded-full bg-[#468A9A] animate-pulse"></div>
+
+                    <p class="text-sm font-semibold text-[#468A9A]">
+                        PREMIUM DIGITAL PRODUCTS
+                    </p>
+
+                </div>
+
+                <h2 class="text-5xl md:text-7xl font-black leading-tight mb-6">
+
+                    Featured
+                    <span class="text-[#468A9A]">
+                        Prompt Packs
+                    </span>
+
+                </h2>
+
+                <p class="text-white/60 text-lg max-w-2xl mx-auto leading-relaxed">
+
+                    Ready-to-use AI prompt systems for creators, marketers,
+                    freelancers & businesses.
+
+                </p>
+
+            </div>
+
+            <!-- CARDS -->
+
+            <div class="grid lg:grid-cols-3 gap-10 items-center">
+
+                <!-- CARD 1 -->
+
+                <div
+                    class="group bg-white/5 backdrop-blur-xl border border-white/10 rounded-[40px] p-8 relative overflow-hidden hover:-translate-y-4 hover:border-[#541212] transition duration-500 shadow-2xl">
+
+                    <!-- GLOW -->
+
+                    <div
+                        class="absolute top-0 right-0 w-40 h-40 bg-[#541212]/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition duration-500">
+                    </div>
+
+                    <!-- ICON -->
+
+                    <div
+                        class="w-20 h-20 rounded-[25px] bg-[#541212]/20 border border-[#541212]/30 flex items-center justify-center text-4xl mb-8 relative z-10">
+
+                        🔥
+
+                    </div>
+
+                    <!-- CONTENT -->
+
+                    <h3 class="text-3xl font-black mb-5 relative z-10">
+
+                        Social Media
+                        Growth Pack
+
+                    </h3>
+
+                    <p class="text-white/60 leading-relaxed mb-8 relative z-10">
+
+                        500+ viral prompts for Instagram, TikTok,
+                        LinkedIn, Reels & social media growth.
+
+                    </p>
+
+                    <!-- FEATURES -->
+
+                    <div class="space-y-4 mb-10 relative z-10">
+
+                        <div class="flex items-center gap-3">
+
+                            <div class="w-6 h-6 rounded-full bg-[#468A9A]/20 flex items-center justify-center text-sm">
+                                ✓
+                            </div>
+
+                            <p class="text-white/70">
+                                Viral Hooks
+                            </p>
+
+                        </div>
+
+                        <div class="flex items-center gap-3">
+
+                            <div class="w-6 h-6 rounded-full bg-[#468A9A]/20 flex items-center justify-center text-sm">
+                                ✓
+                            </div>
+
+                            <p class="text-white/70">
+                                Caption Templates
+                            </p>
+
+                        </div>
+
+                        <div class="flex items-center gap-3">
+
+                            <div class="w-6 h-6 rounded-full bg-[#468A9A]/20 flex items-center justify-center text-sm">
+                                ✓
+                            </div>
+
+                            <p class="text-white/70">
+                                Reels Ideas
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BOTTOM -->
+
+                    <div class="flex items-center justify-between relative z-10">
+
+                        <div>
+
+                            <p class="text-white/40 text-sm mb-1">
+                                Starting From
+                            </p>
+
+                            <h4 class="text-5xl font-black">
+                                $9
+                            </h4>
+
+                        </div>
+
+                        <button
+                            class="bg-[#541212] hover:bg-[#468A9A] transition duration-500 px-7 py-4 rounded-full font-semibold shadow-xl hover:scale-105">
+
+                            Buy Now
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- CENTER FEATURED CARD -->
+
+                <div
+                    class="relative bg-gradient-to-br from-[#468A9A] to-[#3a7481] rounded-[45px] p-10 shadow-[0_20px_80px_rgba(70,138,154,0.3)] scale-105 overflow-hidden hover:scale-110 transition duration-500">
+
+                    <!-- BADGE -->
+
+                    <div
+                        class="absolute top-6 right-6 bg-white text-[#468A9A] px-5 py-2 rounded-full text-sm font-black shadow-lg">
+
+                        BEST SELLER
+
+                    </div>
+
+                    <!-- BG SHAPE -->
+
+                    <div class="absolute -top-20 -right-20 w-60 h-60 bg-white/10 rounded-full blur-3xl"></div>
+
+                    <!-- ICON -->
+
+                    <div
+                        class="w-24 h-24 rounded-[30px] bg-white/15 backdrop-blur-xl border border-white/20 flex items-center justify-center text-5xl mb-10 relative z-10">
+
+                        🚀
+
+                    </div>
+
+                    <!-- CONTENT -->
+
+                    <h3 class="text-4xl font-black leading-tight mb-6 relative z-10">
+
+                        Marketing
+                        Master Pack
+
+                    </h3>
+
+                    <p class="text-white/80 leading-relaxed text-lg mb-10 relative z-10">
+
+                        Complete marketing prompt system for ads,
+                        sales copy, emails, funnels & conversion content.
+
+                    </p>
+
+                    <!-- FEATURES -->
+
+                    <div class="space-y-5 mb-12 relative z-10">
+
+                        <div class="flex items-center gap-4">
+
+                            <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+                                ✓
+                            </div>
+
+                            <p class="text-white/90">
+                                Facebook & Google Ads
+                            </p>
+
+                        </div>
+
+                        <div class="flex items-center gap-4">
+
+                            <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+                                ✓
+                            </div>
+
+                            <p class="text-white/90">
+                                Sales Funnel Templates
+                            </p>
+
+                        </div>
+
+                        <div class="flex items-center gap-4">
+
+                            <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+                                ✓
+                            </div>
+
+                            <p class="text-white/90">
+                                High-Converting Copy
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PRICE -->
+
+                    <div class="flex items-center justify-between relative z-10">
+
+                        <div>
+
+                            <p class="text-white/70 text-sm mb-1">
+                                Premium Access
+                            </p>
+
+                            <h4 class="text-6xl font-black">
+                                $19
+                            </h4>
+
+                        </div>
+
+                        <button
+                            class="bg-white text-[#468A9A] hover:bg-[#0F0E0E] hover:text-white transition duration-500 px-8 py-5 rounded-full font-bold shadow-2xl hover:scale-105">
+
+                            Get Access
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- CARD 3 -->
+
+                <div
+                    class="group bg-white/5 backdrop-blur-xl border border-white/10 rounded-[40px] p-8 relative overflow-hidden hover:-translate-y-4 hover:border-[#468A9A] transition duration-500 shadow-2xl">
+
+                    <!-- GLOW -->
+
+                    <div
+                        class="absolute bottom-0 left-0 w-40 h-40 bg-[#468A9A]/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition duration-500">
+                    </div>
+
+                    <!-- ICON -->
+
+                    <div
+                        class="w-20 h-20 rounded-[25px] bg-[#468A9A]/20 border border-[#468A9A]/30 flex items-center justify-center text-4xl mb-8 relative z-10">
+
+                        🎨
+
+                    </div>
+
+                    <!-- CONTENT -->
+
+                    <h3 class="text-3xl font-black mb-5 relative z-10">
+
+                        Midjourney
+                        Image Bundle
+
+                    </h3>
+
+                    <p class="text-white/60 leading-relaxed mb-8 relative z-10">
+
+                        Cinematic AI image prompts for branding,
+                        content creation & creative visuals.
+
+                    </p>
+
+                    <!-- FEATURES -->
+
+                    <div class="space-y-4 mb-10 relative z-10">
+
+                        <div class="flex items-center gap-3">
+
+                            <div class="w-6 h-6 rounded-full bg-[#541212]/20 flex items-center justify-center text-sm">
+                                ✓
+                            </div>
+
+                            <p class="text-white/70">
+                                Cinematic Prompts
+                            </p>
+
+                        </div>
+
+                        <div class="flex items-center gap-3">
+
+                            <div class="w-6 h-6 rounded-full bg-[#541212]/20 flex items-center justify-center text-sm">
+                                ✓
+                            </div>
+
+                            <p class="text-white/70">
+                                AI Branding Visuals
+                            </p>
+
+                        </div>
+
+                        <div class="flex items-center gap-3">
+
+                            <div class="w-6 h-6 rounded-full bg-[#541212]/20 flex items-center justify-center text-sm">
+                                ✓
+                            </div>
+
+                            <p class="text-white/70">
+                                Product Mockups
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BOTTOM -->
+
+                    <div class="flex items-center justify-between relative z-10">
+
+                        <div>
+
+                            <p class="text-white/40 text-sm mb-1">
+                                One-Time Price
+                            </p>
+
+                            <h4 class="text-5xl font-black">
+                                $15
+                            </h4>
+
+                        </div>
+
+                        <button
+                            class="bg-[#468A9A] hover:bg-[#541212] transition duration-500 px-7 py-4 rounded-full font-semibold shadow-xl hover:scale-105">
+
+                            Buy Now
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TESTIMONIAL SECTION -->
+
+    <section id="reviews" class="py-32 px-6 bg-[#EEEEEE] overflow-hidden">
+
+        <div class="max-w-7xl mx-auto">
+
+            <!-- HEADING -->
+
+            <div class="text-center mb-24">
+
+                <p class="inline-block px-6 py-2 rounded-full bg-[#468A9A]/10 text-[#468A9A] font-semibold mb-6">
+                    Testimonials
+                </p>
+
+                <h2 class="text-5xl md:text-7xl font-black leading-tight mb-6">
+                    What Our Customers
+                    <span class="text-[#541212]">Say About Us</span>
+                </h2>
+
+                <p class="text-black/60 text-lg max-w-2xl mx-auto">
+                    Thousands of creators & marketers are growing faster using our AI prompt packs.
+                </p>
+
+            </div>
+
+            <!-- TESTIMONIAL LAYOUT -->
+
+            <div class="relative">
+
+                <!-- BIG QUOTE -->
+
+                <div
+                    class="absolute -top-10 left-0 text-[120px] font-black text-[#541212]/10 leading-none hidden lg:block">
+                    “
+                </div>
+
+                <div
+                    class="absolute bottom-0 right-0 text-[120px] font-black text-[#468A9A]/10 leading-none hidden lg:block">
+                    ”
+                </div>
+
+                <!-- GRID -->
+
+                <div class="grid lg:grid-cols-3 gap-8 items-start">
+
+                    <!-- LEFT COLUMN -->
+
+                    <div class="space-y-8">
+
+                        <!-- CARD -->
+
+                        <div
+                            class="bg-white rounded-[35px] p-7 shadow-xl hover:-translate-y-2 transition duration-500 relative">
+
+                            <div class="flex items-center gap-4 mb-5">
+
+                                <img src="https://i.pravatar.cc/120?img=11"
+                                    class="w-16 h-16 rounded-full border-4 border-[#EEEEEE]">
+
+                                <div>
+
+                                    <h4 class="font-bold text-xl">
+                                        Priya Mehta
+                                    </h4>
+
+                                    <p class="text-black/50 text-sm">
+                                        Content Creator
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="text-yellow-500 text-xl mb-4">
+                                ★★★★★
+                            </div>
+
+                            <p class="text-black/60 leading-relaxed">
+                                “These prompt packs completely changed my content workflow.
+                                I create captions, hooks & reels in minutes now.”
+                            </p>
+
+                            <!-- FLOAT ICON -->
+
+                            <div
+                                class="absolute -bottom-4 right-6 w-10 h-10 rounded-full bg-[#541212] text-white flex items-center justify-center shadow-lg">
+                                💬
+                            </div>
+
+                        </div>
+
+                        <!-- CARD -->
+
+                        <div
+                            class="bg-[#0F0E0E] text-white rounded-[35px] p-7 shadow-xl hover:-translate-y-2 transition duration-500 relative overflow-hidden">
+
+                            <div class="absolute top-0 right-0 w-32 h-32 bg-[#541212]/30 rounded-full blur-3xl"></div>
+
+                            <div class="flex items-center gap-4 mb-5 relative z-10">
+
+                                <img src="https://i.pravatar.cc/120?img=15"
+                                    class="w-16 h-16 rounded-full border-4 border-white/10">
+
+                                <div>
+
+                                    <h4 class="font-bold text-xl">
+                                        Alex Carter
+                                    </h4>
+
+                                    <p class="text-white/50 text-sm">
+                                        Brand Designer
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="text-yellow-400 text-xl mb-4 relative z-10">
+                                ★★★★★
+                            </div>
+
+                            <p class="text-white/70 leading-relaxed relative z-10">
+                                “The Midjourney prompts are insanely creative.
+                                My client presentations look premium now.”
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CENTER COLUMN -->
+
+                    <div class="space-y-8 lg:mt-16">
+
+                        <!-- FEATURED BIG CARD -->
+
+                        <div
+                            class="bg-[#468A9A] rounded-[40px] p-10 text-white shadow-2xl relative overflow-hidden hover:scale-[1.02] transition duration-500">
+
+                            <div class="absolute top-0 left-0 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+
+                            <div class="relative z-10">
+
+                                <img src="https://i.pravatar.cc/160?img=32"
+                                    class="w-24 h-24 rounded-full border-4 border-white mb-6">
+
+                                <div class="text-3xl mb-4">
+                                    ★★★★★
+                                </div>
+
+                                <h3 class="text-3xl font-black mb-5">
+                                    I really appreciate it!
+                                </h3>
+
+                                <p class="text-white/80 leading-relaxed text-lg mb-8">
+                                    “This is one of the best digital products I've bought recently.
+                                    The prompts are practical, easy to use, and save me hours every week.”
+                                </p>
+
+                                <div class="flex items-center justify-between">
+
+                                    <div>
+
+                                        <h4 class="font-bold text-xl">
+                                            Sarah Khan
+                                        </h4>
+
+                                        <p class="text-white/70 text-sm">
+                                            Digital Marketer
+                                        </p>
+
+                                    </div>
+
+                                    <div class="text-6xl opacity-20">
+                                        ”
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- SMALL CARD -->
+
+                        <div class="bg-white rounded-[35px] p-7 shadow-xl hover:-translate-y-2 transition duration-500">
+
+                            <div class="flex items-center gap-4 mb-5">
+
+                                <img src="https://i.pravatar.cc/120?img=45" class="w-14 h-14 rounded-full">
+
+                                <div>
+
+                                    <h4 class="font-bold">
+                                        Emily Watson
+                                    </h4>
+
+                                    <p class="text-black/50 text-sm">
+                                        Freelancer
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <p class="text-black/60 leading-relaxed">
+                                “Perfect for beginners who want instant results with AI tools.”
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT COLUMN -->
+
+                    <div class="space-y-8">
+
+                        <!-- CARD -->
+
+                        <div
+                            class="bg-white rounded-[35px] p-7 shadow-xl hover:-translate-y-2 transition duration-500 relative">
+
+                            <div class="flex items-center gap-4 mb-5">
+
+                                <img src="https://i.pravatar.cc/120?img=25" class="w-16 h-16 rounded-full">
+
+                                <div>
+
+                                    <h4 class="font-bold text-xl">
+                                        David Miller
+                                    </h4>
+
+                                    <p class="text-black/50 text-sm">
+                                        Agency Owner
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                            <div class="text-yellow-500 text-xl mb-4">
+                                ★★★★★
+                            </div>
+
+                            <p class="text-black/60 leading-relaxed">
+                                “My team uses these prompts daily for ads,
+                                content writing & client campaigns.”
+                            </p>
+
+                        </div>
+
+                        <!-- IMAGE STYLE CARD -->
+
+                        <div
+                            class="bg-[#541212] rounded-[40px] overflow-hidden shadow-2xl text-white hover:scale-[1.02] transition duration-500">
+
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1200&auto=format&fit=crop"
+                                class="h-72 w-full object-cover">
+
+                            <div class="p-8">
+
+                                <div class="text-2xl mb-4">
+                                    ★★★★★
+                                </div>
+
+                                <p class="text-white/80 leading-relaxed mb-6">
+                                    “Best investment for creators who want faster workflows and better AI outputs.”
+                                </p>
+
+                                <h4 class="font-bold text-xl">
+                                    Michael Ross
+                                </h4>
+
+                                <p class="text-white/60 text-sm">
+                                    Entrepreneur
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <!-- FAQ SECTION -->
+
+    <section id="faq" class="relative py-32 px-6 bg-[#EEEEEE] overflow-hidden">
+
+        <!-- BG BLUR -->
+
+        <div class="absolute top-0 left-0 w-[400px] h-[400px] bg-[#468A9A]/10 rounded-full blur-3xl"></div>
+
+        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#541212]/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+
+            <!-- HEADING -->
+
+            <div class="text-center mb-20">
+
+                <div class="inline-flex items-center gap-3 bg-white px-6 py-3 rounded-full shadow-lg mb-8">
+
+                    <div class="w-3 h-3 rounded-full bg-[#468A9A] animate-pulse"></div>
+
+                    <p class="text-sm font-semibold text-[#468A9A]">
+                        Frequently Asked Questions
+                    </p>
+
+                </div>
+
+                <h2 class="text-5xl md:text-7xl font-black leading-tight mb-6 text-[#0F0E0E]">
+
+                    Got Questions?
+                    <span class="text-[#541212]">
+                        We've Answers
+                    </span>
+
+                </h2>
+
+                <p class="text-black/60 text-lg max-w-2xl mx-auto leading-relaxed">
+
+                    Everything you need to know about our AI Prompt Packs,
+                    instant access, updates & compatibility.
+
+                </p>
+
+            </div>
+
+            <!-- FAQ GRID -->
+
+            <div class="grid lg:grid-cols-2 gap-8">
+
+                <!-- FAQ CARD -->
+
+                <div
+                    class="group bg-white rounded-[35px] p-8 shadow-xl hover:-translate-y-2 transition duration-500 border border-transparent hover:border-[#468A9A]/20">
+
+                    <div class="flex items-start justify-between gap-6">
+
+                        <div>
+
+                            <h3 class="text-2xl font-black mb-4 group-hover:text-[#468A9A] transition">
+
+                                Do I need AI experience?
+
+                            </h3>
+
+                            <p class="text-black/60 leading-relaxed text-lg">
+
+                                No. These prompt packs are beginner-friendly
+                                and designed for anyone who wants faster AI results.
+
+                            </p>
+
+                        </div>
+
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-[#468A9A]/10 flex items-center justify-center text-2xl text-[#468A9A] shrink-0">
+
+                            ✨
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FAQ CARD -->
+
+                <div
+                    class="group bg-[#0F0E0E] rounded-[35px] p-8 shadow-2xl text-white hover:-translate-y-2 transition duration-500 relative overflow-hidden">
+
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-[#541212]/30 rounded-full blur-3xl"></div>
+
+                    <div class="relative z-10 flex items-start justify-between gap-6">
+
+                        <div>
+
+                            <h3 class="text-2xl font-black mb-4 group-hover:text-[#468A9A] transition">
+
+                                Which AI tools are supported?
+
+                            </h3>
+
+                            <p class="text-white/70 leading-relaxed text-lg">
+
+                                Compatible with ChatGPT, Midjourney,
+                                Gemini, Claude, DALL·E and most AI platforms.
+
+                            </p>
+
+                        </div>
+
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-2xl shrink-0">
+
+                            🚀
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FAQ CARD -->
+
+                <div
+                    class="group bg-white rounded-[35px] p-8 shadow-xl hover:-translate-y-2 transition duration-500 border border-transparent hover:border-[#541212]/20">
+
+                    <div class="flex items-start justify-between gap-6">
+
+                        <div>
+
+                            <h3 class="text-2xl font-black mb-4 group-hover:text-[#541212] transition">
+
+                                Is this subscription based?
+
+                            </h3>
+
+                            <p class="text-black/60 leading-relaxed text-lg">
+
+                                No subscriptions. Just one-time payment
+                                with lifetime access to your prompt packs.
+
+                            </p>
+
+                        </div>
+
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-[#541212]/10 flex items-center justify-center text-2xl text-[#541212] shrink-0">
+
+                            💳
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- FAQ CARD -->
+
+                <div
+                    class="group bg-[#468A9A] rounded-[35px] p-8 shadow-2xl text-white hover:-translate-y-2 transition duration-500 relative overflow-hidden">
+
+                    <div class="absolute bottom-0 left-0 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+
+                    <div class="relative z-10 flex items-start justify-between gap-6">
+
+                        <div>
+
+                            <h3 class="text-2xl font-black mb-4">
+
+                                How do I receive the files?
+
+                            </h3>
+
+                            <p class="text-white/80 leading-relaxed text-lg">
+
+                                Instant digital download after purchase.
+                                Access your files immediately.
+
+                            </p>
+
+                        </div>
+
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center text-2xl shrink-0">
+
+                            ⚡
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CTA SECTION -->
+
+    <section class="relative py-36 px-6 overflow-hidden bg-[#0F0E0E]">
+
+        <!-- BG EFFECTS -->
+
+        <div
+            class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-[#541212]/20 via-transparent to-[#468A9A]/20">
+        </div>
+
+        <div class="absolute -top-20 left-20 w-[350px] h-[350px] bg-[#541212]/20 rounded-full blur-3xl"></div>
+
+        <div class="absolute bottom-0 right-10 w-[350px] h-[350px] bg-[#468A9A]/20 rounded-full blur-3xl"></div>
+
+        <!-- CONTENT -->
+
+        <div class="max-w-6xl mx-auto relative z-10">
+
+            <div
+                class="bg-white/5 backdrop-blur-2xl border border-white/10 rounded-[50px] px-8 md:px-16 py-20 text-center shadow-2xl overflow-hidden relative">
+
+                <!-- MINI BADGE -->
+
+                <div class="inline-flex items-center gap-3 bg-white/10 px-6 py-3 rounded-full mb-10">
+
+                    <div class="w-3 h-3 rounded-full bg-[#468A9A] animate-pulse"></div>
+
+                    <p class="text-sm font-semibold text-white">
+                        Instant Access • Lifetime Value
+                    </p>
+
+                </div>
+
+                <!-- TITLE -->
+
+                <h2 class="text-5xl md:text-7xl font-black leading-[1.1] text-white mb-8">
+
+                    Ready To Create
+                    <span class="text-[#468A9A]">
+                        Faster
+                    </span>
+
+                    With AI? 🚀
+
+                </h2>
+
+                <!-- DESCRIPTION -->
+
+                <p class="text-white/70 text-xl max-w-3xl mx-auto leading-relaxed mb-14">
+
+                    Stop wasting hours writing prompts from scratch.
+
+                    Unlock premium AI systems for marketing,
+                    branding, social media & image generation instantly.
+
+                </p>
+
+                <!-- BUTTONS -->
+
+                <div class="flex flex-wrap justify-center gap-6 mb-16">
+
+                    <button
+                        class="bg-[#541212] hover:bg-[#468A9A] transition duration-500 text-white px-10 py-5 rounded-full text-lg font-semibold shadow-2xl hover:scale-105">
+
+                        Download Prompt Packs
+
+                    </button>
+
+                    <button
+                        class="bg-white hover:bg-[#468A9A] hover:text-white transition duration-500 text-[#0F0E0E] px-10 py-5 rounded-full text-lg font-semibold shadow-xl">
+
+                        Explore Collection
+
+                    </button>
+
+                </div>
+
+                <!-- STATS -->
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+
+                    <div>
+
+                        <h3 class="text-4xl font-black text-white mb-2">
+                            10K+
+                        </h3>
+
+                        <p class="text-white/50">
+                            Creators
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <h3 class="text-4xl font-black text-white mb-2">
+                            500+
+                        </h3>
+
+                        <p class="text-white/50">
+                            Prompt Packs
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <h3 class="text-4xl font-black text-white mb-2">
+                            4.9★
+                        </h3>
+
+                        <p class="text-white/50">
+                            User Rating
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <h3 class="text-4xl font-black text-white mb-2">
+                            24/7
+                        </h3>
+
+                        <p class="text-white/50">
+                            Instant Access
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="bg-[#0F0E0E] text-white relative overflow-hidden">
+
+        <!-- TOP GLOW -->
+
+        <div class="absolute top-0 left-0 w-96 h-96 bg-[#468A9A]/10 rounded-full blur-3xl"></div>
+
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-[#541212]/20 rounded-full blur-3xl"></div>
+
+        <!-- MAIN FOOTER -->
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-10 py-24 relative z-10">
+
+            <!-- TOP CTA -->
+
+            <div
+                class="bg-gradient-to-r from-[#541212] to-[#468A9A] rounded-[40px] p-10 lg:p-14 mb-20 overflow-hidden relative">
+
+                <!-- BLUR -->
+
+                <div class="absolute top-0 right-0 w-72 h-72 bg-white/10 rounded-full blur-3xl"></div>
+
+                <div class="grid lg:grid-cols-2 gap-10 items-center relative z-10">
+
+                    <!-- LEFT -->
+
+                    <div>
+
+                        <p class="inline-flex items-center gap-2 bg-white/10 px-5 py-2 rounded-full text-sm mb-6">
+
+                            🚀 Start Creating Faster
+
+                        </p>
+
+                        <h2 class="text-4xl md:text-6xl font-black leading-tight mb-6">
+
+                            Ready To Unlock
+                            Powerful AI Prompts?
+
+                        </h2>
+
+                        <p class="text-white/70 text-lg max-w-xl">
+
+                            Premium prompt systems for ChatGPT & Midjourney.
+                            Create content, ads, visuals & marketing copy instantly.
+
+                        </p>
+
+                    </div>
+
+                    <!-- RIGHT -->
+
+                    <div class="flex lg:justify-end">
+
+                        <button
+                            class="bg-white text-[#0F0E0E] hover:bg-[#0F0E0E] hover:text-white transition duration-500 px-10 py-5 rounded-full text-lg font-bold shadow-2xl">
+
+                            Get Instant Access
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER GRID -->
+
+            <div class="grid lg:grid-cols-4 md:grid-cols-2 gap-16 border-b border-white/10 pb-16">
+
+                <!-- BRAND -->
+
+                <div>
+
+                    <div class="flex items-center gap-4 mb-8">
+
+                        <div
+                            class="w-14 h-14 rounded-2xl bg-[#468A9A] flex items-center justify-center text-2xl font-black">
+
+                            AI
+
+                        </div>
+
+                        <h2 class="text-3xl font-black">
+                            PromptLab
+                        </h2>
+
+                    </div>
+
+                    <p class="text-white/60 leading-relaxed mb-8">
+
+                        Premium AI prompt packs designed for creators,
+                        freelancers, marketers & businesses worldwide.
+
+                    </p>
+
+                    <!-- SOCIAL -->
+
+                    <div class="flex items-center gap-4">
+
+                        <a href="#"
+                            class="w-12 h-12 rounded-2xl bg-white/5 hover:bg-[#468A9A] transition flex items-center justify-center text-lg">
+
+                            📷
+
+                        </a>
+
+                        <a href="#"
+                            class="w-12 h-12 rounded-2xl bg-white/5 hover:bg-[#468A9A] transition flex items-center justify-center text-lg">
+
+                            💼
+
+                        </a>
+
+                        <a href="#"
+                            class="w-12 h-12 rounded-2xl bg-white/5 hover:bg-[#468A9A] transition flex items-center justify-center text-lg">
+
+                            🐦
+
+                        </a>
+
+                        <a href="#"
+                            class="w-12 h-12 rounded-2xl bg-white/5 hover:bg-[#468A9A] transition flex items-center justify-center text-lg">
+
+                            🛒
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- LINKS -->
+
+                <div>
+
+                    <h3 class="text-xl font-bold mb-8 relative inline-block">
+
+                        Quick Links
+
+                        <span class="absolute left-0 -bottom-2 w-12 h-1 rounded-full bg-[#468A9A]"></span>
+
+                    </h3>
+
+                    <ul class="space-y-5 text-white/60">
+
+                        <li>
+                            <a href="#" class="hover:text-white transition flex items-center gap-3">
+
+                                <span>→</span>
+                                Home
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#" class="hover:text-white transition flex items-center gap-3">
+
+                                <span>→</span>
+                                Features
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#" class="hover:text-white transition flex items-center gap-3">
+
+                                <span>→</span>
+                                Prompt Packs
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#" class="hover:text-white transition flex items-center gap-3">
+
+                                <span>→</span>
+                                Pricing
+
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <!-- RESOURCES -->
+
+                <div>
+
+                    <h3 class="text-xl font-bold mb-8 relative inline-block">
+
+                        Resources
+
+                        <span class="absolute left-0 -bottom-2 w-12 h-1 rounded-full bg-[#541212]"></span>
+
+                    </h3>
+
+                    <ul class="space-y-5 text-white/60">
+
+                        <li>
+                            <a href="#" class="hover:text-white transition flex items-center gap-3">
+
+                                <span>→</span>
+                                Tutorials
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#" class="hover:text-white transition flex items-center gap-3">
+
+                                <span>→</span>
+                                Reviews
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#" class="hover:text-white transition flex items-center gap-3">
+
+                                <span>→</span>
+                                FAQ
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#" class="hover:text-white transition flex items-center gap-3">
+
+                                <span>→</span>
+                                Support
+
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <!-- NEWSLETTER -->
+
+                <div>
+
+                    <h3 class="text-xl font-bold mb-8 relative inline-block">
+
+                        Newsletter
+
+                        <span class="absolute left-0 -bottom-2 w-12 h-1 rounded-full bg-[#468A9A]"></span>
+
+                    </h3>
+
+                    <p class="text-white/60 leading-relaxed mb-8">
+
+                        Get weekly AI prompts, content ideas & marketing tips directly in your inbox.
+
+                    </p>
+
+                    <!-- INPUT -->
+
+                    <div class="bg-white/5 border border-white/10 rounded-3xl p-2 flex items-center">
+
+                        <input type="email" placeholder="Enter your email"
+                            class="bg-transparent outline-none px-4 py-3 w-full text-white placeholder:text-white/40">
+
+                        <button class="bg-[#468A9A] hover:bg-[#541212] transition px-6 py-3 rounded-2xl font-semibold">
+
+                            Join
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BOTTOM -->
+
+            <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-5">
+
+                <p class="text-white/40 text-sm">
+                    © 2026 PromptLab. All rights reserved.
+                </p>
+
+                <div class="flex items-center gap-8 text-sm text-white/40">
+
+                    <a href="#" class="hover:text-white transition">
+                        Privacy Policy
+                    </a>
+
+                    <a href="#" class="hover:text-white transition">
+                        Terms & Conditions
+                    </a>
+
+                    <a href="#" class="hover:text-white transition">
+                        Cookies
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- SCRIPT -->
+
+    <script>
+
+        const menuBtn = document.getElementById("menuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        menuBtn.addEventListener("click", () => {
+            mobileMenu.classList.toggle("hidden");
+        });
+
+    </script>
+
+</body>
+
+</html>
